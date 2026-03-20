@@ -1,0 +1,27 @@
+{% extends 'dashboard/base.html' %}
+
+
+
+{% block title %}
+
+
+Dashboard
+
+{% endblock title %}
+
+{% block body %}
+
+{%load static %}
+
+
+<h2>Helpline Number Details</h2>
+
+<form method="POST" enctype="multipart/form-data" >
+    {% csrf_token %}
+    <div class="mb-3"><label class="form-label" for="exampleFormControlInput1">Enter Name &lpar; Word Limit - 50 &rpar;</label><input class="form-control" id="exampleFormControlInput1" name="help_name" type="text" placeholder="Enter the Name" /></div>
+    <div class="mb-3"><label class="form-label" for="bootstrap-wizard-wizard-phone">Phone Number</label><input class="form-control" type="text" name="help_number" placeholder="+919*********" id="bootstrap-wizard-wizard-phone"></div>
+    <div class="col-12"><button class="btn btn-primary" type="submit">Submit</button></div>
+</form>
+
+
+{% endblock body %}

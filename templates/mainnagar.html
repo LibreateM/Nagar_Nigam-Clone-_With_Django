@@ -1,0 +1,556 @@
+<html>
+    <head>
+        <!-- {% load static %} -->
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>The Main Page</title>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+        <link rel="stylesheet" href="{% static 'css/maincss.css' %}">
+        <link rel="stylesheet" href="../static/css/maincss.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    </head>
+<body id="main_content" >
+<!-- <body id="main_content" onload="load()" > -->
+    <!-- <div class="blank_navigationbar" id="loader_blank"></div>
+    <div class="upper_div">
+        <div class="navigation" id="navigation">
+            <div class="main_bar">
+                <span class="main_bar_content" ><h2>महत्वपूर्ण जानकारी</h2></span>
+                <span class="cross"><span class="material-icons" id="close">clear</span></span>
+            </div>
+            <div class="sub_main_bar first">
+                <span><span class="material-icons">check_circle_outline</span></span>
+                <span> सफाई संबंधित एवं मृत जानवर से संबंधित शिकायत हेतु जोनल स्वास्थ अधिकारी एवं सफाई निरक्षक से सम्पर्क करें ।</span>
+            </div>
+            <div class="sub_main_bar">
+                <span><span class="material-icons">check_circle_outline</span></span>
+                <span>  नगर निगम से संबंधित शिकायत एवं सुझाव हेतु निम्नलिखित दिए गए नंबर पर संपर्क करें।</span>
+            </div>
+            <div class="main_complain"><h2>For Complaints:<a href="">1533</a>, &nbsp;  <a href="">1800-309-4747</a> Control Room : <a href="">0565-2503632</a></h2></div>
+            <div class="cross_button"><button type="submit" id="button_close">Close</button></div>
+        </div>
+    </div> -->
+<nav>
+    <div class="top-bar">
+        <div class="sub-top-bar">
+            <div class="section skip-link-main">
+                <a href="#heading-1" class="skip-link">Skip to Main Content</a>
+            </div>
+             <div class="section three-line">
+                <div class="three-line-btn">
+                    <span class="material-icons">menu</span>
+                </div>
+            </div> 
+             <div class="section font-buttons">
+                <button id="decrease">A-</button>
+                <button id="reset">A  </button>
+                <button id="increase">A+</button>
+            </div>
+
+            <div class="section theme-main">
+                <div class="theme-colors">
+                    <div class="theme-head">Select Theme:</div>
+                    <div class="theme blue" id="blue"></div>
+                    <div class="theme green" id="green"></div>
+                    <div class="theme yellow" id="yellow"></div>
+                    <div class="theme dark" id="black"></div>
+                    <div class="theme white" id="white"></div>
+                </div>
+            </div>
+
+            <div class="search-bar">
+                <input type="search" placeholder="search here something....">
+                <button>Search</button>
+            </div>
+
+            <div class="  visitor-count">
+                <button>Visitors:{{count}}</button>    
+            </div>
+
+            <div class=" admin-login">
+                <a href="{% url 'login'%}" target="_blank">
+                    <button>Admin Login</button>
+                </a>   
+            </div>
+        </div>
+    </div>
+    <div class="homenav-main">
+        <div class="homenav-top"></div>
+        <div class="homenav-1">
+            <div class="homenav-1-main-image">
+                <div class="homenav-1-img"><img src="../static/img/homelogo.png" height="140px" width="180px"></div>
+                <div class="homenav-1-psg"><h1>Government of Uttar Pradesh <br>नगर निगम मथुरा वृन्दावन</h1></div>
+            </div>
+            <div class="homenav-1-main-image1">
+                <div class="homenav-1-contact"><img src="../static/img/homenumber.jpg" alt="" height="140px" width="160px" ></div>
+            </div>
+            <div class="homenav-1-main-image2">
+                <div class="homenav-1-img-1"><img src="../static/img/home.png" height="140px" width="140px"><span class="user-activity"><a href="{% url 'login' %}" target="_blank" class="navigation-error">LOGIN</a>|&nbsp;&nbsp;<a href="{% url 'register'%}" target="_blank">REGISTER</a></span></div>
+                <div class="homenav-1-img-2"><img src="../static/img/homeup.png" alt="" height="140px" width="140px"></div>
+            </div>
+        </div>
+    </div>
+</nav>
+    <main id="main">
+        <section>
+            <div class="container">
+                <div class="nagar-main" id="heading-1">
+                    <div class="main-home-pic">
+                        <div class="slideshow-container">
+                            <div class="mySlides fade">
+                                <img src="../static/img/homediv.jpeg" alt="source">
+                            </div>
+                            <div class="mySlides fade">
+                                <img src="../static/img/homediv1.jpeg" alt="source">
+                            </div>
+                            <div class="mySlides fade">
+                                <img src="../static/img/homedivbro.jpeg" alt="source">
+                            </div>
+                            {% for slide in data_bro %}
+                            <div class="mySlides fade">
+                                <img src="{{slide.pic}}" alt="source">
+                            </div>
+                            {% endfor %}
+
+                            <a class="prev" onclick="plusSlides(-1)">❮</a>
+                            <a class="next" onclick="plusSlides(1)">❯</a>
+                        </div>
+                    </div>
+                    <div class="card-main">
+                        <div class="card-head"><h2>&nbsp;&nbsp;Helpline Numbers</h2></div>
+                        <marquee scrolldelay="80" direction="left" onmouseover="this.stop();" onmouseout="this.start();">
+                            <div class="card-sub-main">
+                                <a href="#" class="card-img">टोल फ्री नंबर :1533</a>
+                                <a href="#" class="card-img">सीवर सफाई (सफाई मित्र) : 14420</a>
+                                <a href="#" class="card-img">मथुरा जोन: 0565 2503632</a>
+                                <a href="#" class="card-img">वृन्दावन जोन: 0565 2442331</a>
+                                <a href="#" class="card-img">(2)-दिनेश कुशवाहा (प्रकाश विभाग): 6397140058</a>
+                                <a href="#" class="card-img bo">(3)-रावत जी (वृन्दावन जोन : प्रकाश विभाग) : 8532000659</a>
+                                {% for pop in pop %}
+                                    <a href="#" class="card-img bo">{{pop.name}} : {{pop.phone}}</a>
+                                {% endfor %}
+                            </div>
+                    </marquee>
+                    </div>
+                    <div class="main-home">
+                        <div class="home-div-home">
+                            <div class="home-div-sub-main">
+                                <a href="{% url 'mainnagar' %}"><span class="material-icons" id="icones">home</span><span class="home-tag">Home</span></a>
+                                <a href="{% url 'tender' %}"><span class="material-icons" id="icones">work</span><span class="home-tag">Tenders</span></a>
+                                <a href="{% url 'main_gallery' %}"><span class="material-icons" id="icones">collections</span><span class="home-tag">Gallery</span></a>
+                                <a href=""><span class="material-icons" id="icones">place</span><span class="home-tag">Site Map</span></a>
+                                <a href="{% url 'contact' %}"><span class="material-icons" id="icones">call</span><span class="home-tag">Contact Us</span></a>
+                            </div> 
+                            <div class="home-div-sub-main-1">
+                                <a class="blue" href="#"><span class="material-icons" id="home-btn">home</span><span class="home-tag in">Notice U/s 213</span></a>
+                                <a class="yellow" href="#"><span class="material-icons" id="home-btn">home</span><span class="home-tag in">Property Tax</span></a>
+                                <a class="green" href="#"><span class="material-icons" id="home-btn">home</span><span class="home-tag in">Prop.Mutation</span></a>
+                            </div>
+                        </div>
+                        <div class="home-div">
+                            <div class="home-sub">
+                                <div class="about-home">
+                                    <div class="home-head"><h4>	&nbsp;About Nagar Nigam</h4></div>
+                                    <div class="intro-main">
+                                        <div class="intr">
+                                            <span class="material-icons">arrow_right_alt</span><span class="intr-text">Introduction</span>
+                                        </div>
+                                        <div class="intr">
+                                            <span class="material-icons">arrow_right_alt</span><span class="intr-text">History of Nagar Nigam</span>
+                                        </div>
+                                        <div class="intr">
+                                            <span class="material-icons">arrow_right_alt</span><span class="intr-text">Aims & Objective</span> 
+                                        </div>
+                                        <div class="intr">
+                                            <span class="material-icons">arrow_right_alt</span><span class="intr-text">About City</span>
+                                        </div>
+                                        <div class="tag">
+                                            <a href="#">View More » </a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="about-onilne">
+                                    <div class="home-head"><h4>&nbsp;Online Services</h4></div>
+                                    <div class="intro-main">
+                                        <div class="intr">
+                                            <span class="material-icons">arrow_right_alt</span><span>Complaint</span>
+                                        </div>
+                                        <div class="intr">
+                                            <span class="material-icons">arrow_right_alt</span><span class="intr-text">Birth Certificate</span>
+                                        </div>
+                                        <div class="intr">
+                                            <span class="material-icons">arrow_right_alt</span><spna class="intr-text">Death Certificate</span>
+                                        </div>
+                                        <div class="intr">
+                                            <span class="material-icons">arrow_right_alt</span><span class="intr-text">Onilne e-Tenders</span>
+                                        </div>
+                                        <div class="tag">
+                                            <a href="#">View More »</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="about-inform">
+                                    <div class="home-head"><h4>	&nbsp;Information</h4></div>
+                                    <div class="intro-main">
+                                        <div class="intr">
+                                            <span class="material-icons">arrow_right_alt</span><span class="intr-text">Construction Details</span>
+                                        </div>
+                                        <div class="intr">
+                                            <span class="material-icons">arrow_right_alt</span><span class="intr-text">List of Toilets</span>
+                                        </div>
+                                        <div class="intr">
+                                            <span class="material-icons">arrow_right_alt</span><span class="intr-text">List of Dustbins</span>
+                                        </div>
+                                        <div class="intr">
+                                            <span class="material-icons">arrow_right_alt</span><span class="intr-text">Officers List</span>
+                                        </div>
+                                        <div class="tag">
+                                            <a href="#">View More »</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>   
+                            <div class="home-sub-1">
+                                <div class="home-head"><h4>	&nbsp;Finance & Account</h4></div> 
+                                <div class="fine">
+                                    <div class="intro-f bude">
+                                        <span class="material-icons">arrow_right_alt</span><span class="fine-text">Budget</span>
+                                    </div>
+                                    <div class="intro-f bala">
+                                        <span class="material-icons">arrow_right_alt</span><span class="fine-text">Balance Sheet/Audit Report</span>
+                                    </div>
+                                    <div class="intro-f serv">
+                                        <span class="material-icons">arrow_right_alt</span><span class="fine-text">Service Level Benchmark (SLV)</span>
+                                    </div>
+                                    <div class="intro-f ca">
+                                        <span class="material-icons">arrow_right_alt</span><span class="fine-text">CA Appointment Letter</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="home-sub">
+                                <div class="about-home">
+                                    <div class="home-head"><h4>	&nbsp;About RTI</h4></div>
+                                    <div class="intro-main">
+                                        <div class="intr">
+                                            <span class="material-icons">arrow_right_alt</span><span class="intr-text">RTI Act</span>
+                                        </div>
+                                        <div class="intr">
+                                            <span class="material-icons">arrow_right_alt</span><span class="intr-text">RTI Form</span>
+                                        </div>
+                                        <div class="intr">
+                                            <span class="material-icons">arrow_right_alt</span><span class="intr-text">ITO Adhiniyam</span> 
+                                        </div>
+                                        <div class="intr">
+                                            <span class="material-icons">arrow_right_alt</span><span class="intr-text">Public Information Officer</span>
+                                        </div>
+                                        <div class="tag">
+                                            <a href="#">View More » </a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="about-home">
+                                    <div class="home-head"><h4>	&nbsp;Public Corner</h4></div>
+                                    <div class="intro-main">
+                                        <div class="intr">
+                                            <span class="material-icons">arrow_right_alt</span><span class="intr-text">Public Corner</span>
+                                        </div>
+                                        <div class="intr">
+                                            <span class="material-icons">arrow_right_alt</span><span class="intr-text">Post in Public Corner</span>
+                                        </div>
+                                        <div class="intr">
+                                            <span class="material-icons">arrow_right_alt</span><span class="intr-text">Feedback</span> 
+                                        </div>
+                                        <div class="intr">
+                                            <span class="material-icons">arrow_right_alt</span><span class="intr-text">Online Payment</span>
+                                        </div>
+                                        <div class="tag">
+                                            <a href="#">View More » </a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="about-home">
+                                    <div class="home-head"><h4>	&nbsp;Grievance</h4></div>
+                                    <div class="intro-main">
+                                        <div class="intr">
+                                            <span class="material-icons">arrow_right_alt</span><span class="intr-text">Employee Grievance</span>
+                                        </div>
+                                        <div class="intr">
+                                            <span class="material-icons">arrow_right_alt</span><span class="intr-text">Officer Directory</span>
+                                        </div>
+                                        <div class="intr">
+                                            <span class="material-icons">arrow_right_alt</span><span class="intr-text">Contact Us</span> 
+                                        </div>
+                                        <div class="intr">
+                                            <span class="material-icons">arrow_right_alt</span><span class="intr-text">Online Complaints</span>
+                                        </div>
+                                        <div class="tag">
+                                            <a href="#">View More » </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="main-amrut">
+                        <div class="conatiner-amrut">
+                            <div class="about-home-amrut">
+                                <div class="home-head-amrut"><h4>&nbsp;AMRUT YOJNA</h4></div>
+                                <div class="intro-main-amrut">
+                                    <div class="intr-amrut">
+                                        <span class="material-icons">settings</span><span class="intr-amrut-text">AMRUT Yojna</span>
+                                    </div>
+                                    <div class="intr-amrut">
+                                        <span class="material-icons">task</span><span class="intr-amrut-text">AMRUT Grievance</span>
+                                    </div>
+                                    <div class="intr-amrut">
+                                        <span class="material-icons">man</span><span class="intr-amrut-text">Children Park</span>
+                                    </div>
+                                    <div class="intr-amrut">
+                                        <span class="material-icons">description</span><span class="intr-amrut-text">AMRUT Gallery</span> 
+                                    </div>
+                                    <div class="intr-amrut">
+                                        <span class="material-icons">phishing</span><span class="intr-amrut-text">AMRUT Reforms</span>
+                                    </div>
+                                    <div class="tag-amrut">
+                                        <a href="#">View More » </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="about-home-amrut">
+                                <div class="home-head-amrut"><h4>&nbsp;Swachh Bharat</h4></div>
+                                <div class="intro-main-amrut">
+                                    <div class="intr-amrut">
+                                        <span class="material-icons">phishing</span><span class="intr-amrut-text">Plastic Ban Notification</span>
+                                    </div>
+                                    <div class="intr-amrut">
+                                        <span class="material-icons">phishing</span><span class="intr-amrut-text">Door to Door Ward Wise Driver Details</span>
+                                    </div>
+                                    <div class="intr-amrut">
+                                        <span class="material-icons">phishing</span><span class="intr-amrut-text">List of Dustbins</span> 
+                                    </div>
+                                    <div class="intr-amrut">
+                                        <span class="material-icons">phishing</span><span class="intr-amrut-text">List of Litter Bins</span>
+                                    </div>
+                                    <div class="intr-amrut">
+                                        <span class="material-icons">phishing</span><span class="intr-amrut-text">List of Toilets</span>
+                                    </div>
+                                    <div class="tag-amrut">
+                                        <a href="#">View More » </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slider-main-div-image"> 
+                        <marquee scrolldelay="80" direction="left" onmouseover="this.stop();" onmouseout="this.start();">
+                            <div class="slider-head-main-image">
+                                <img src="../static/img/logo.svg" class="image-b">
+                                <img src="../static/img/logo1.svg">
+                                <img src="../static/img/logo2.svg">
+                                <img src="../static/img/logo4.svg">
+                                <img src="../static/img/minstry.svg">
+                                <img src="../static/img/hariday.svg" id="image-border">
+                                {% for none in none %}
+                                    <img src="{{none.picture}}">
+                                {% endfor %}
+                            </div>
+                        </marquee>
+                    </div>
+                    <div class="main-Certificate">
+                        <div class="Certificate-head"><h3>Swachh Bharat Mission : Nagar Nigam Mathura Vrindavan</h3></div>
+                        <div class="sub-main-certificate">
+                            <div class="carousel-wrapper" id="imageCarousel">
+                                <div class="carousel-slide">
+                                    <img class="carousel-image" src="../static/img/01.jpg" alt="Image 1">
+                                </div>
+                                <div class="carousel-slide">
+                                    <img class="carousel-image" src="../static/img/04.jpg" alt="Image 2">
+                                </div>
+                                <div class="carousel-slide">
+                                    <img class="carousel-image" src="../static/img/05.jpg" alt="Image 3">
+                                </div>
+                                <div class="carousel-slide">
+                                    <img class="carousel-image" src="../static/img/06.jpg" alt="Image 4">
+                                </div>
+                                {%  for img in img %}
+                                    <div class="carousel-slide">
+                                        <img class="carousel-image" src="{{img.pic}}" alt="Image 4">
+                                    </div>
+                                {% endfor %}
+                                <button class="carousel-nav-btn carousel-prev" onclick="changeCarouselSlide(-1)">&#10094;</button>
+                                <button class="carousel-nav-btn carousel-next" onclick="changeCarouselSlide(1)">&#10095;</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="main-officer">
+                        <div class="officer-head"><h3>&nbsp;Office Orders and Inspections</h3></div>
+                        <div class="sub-officer">
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="nagar-main-1">
+                    <div class="sub-nagar-main-1">
+                        <div class="nagar-nigam-dial">
+                            <img src="../static/img/imgflex.jpeg">
+                        </div>
+                        <div class="main-slider-main-public-image">
+                            <div class="slider-main-public-image"> 
+                                <div class="head-public"><h2>&nbsp;Public News</h2></div>
+                                <marquee scrolldelay="150" direction="up" onmouseover="this.stop();" onmouseout="this.start(); ">
+                                    <div class="slider-sub-head-public-image">
+                                        <a href="#"><span class="material-icons"> swipe_right_alt</span>&nbsp;<div>पंजीकरण नवीनीकरण उच्चीकरण&hellip;&hellip; &ndash;  24/Mar/2025</div></a>
+                                        <a href="#"><span class="material-icons"> swipe_right_alt</span>&nbsp;<div>फिकल स्लज एवं सेस्टेज प्रब&hellip;&hellip; &ndash;  09/Jan/2025</div ></a>
+                                        <a href="#"><span class="material-icons"> swipe_right_alt</span>&nbsp;<div>Corrigendum in Tender of D&hellip;&hellip; &ndash;  24/Jun/2024</div></a>
+                                        <a href="#"><span class="material-icons"> swipe_right_alt</span>&nbsp;<div>Tender For NOC&hellip;&hellip; &ndash;  08/div ug/2024</div ></a>
+                                        <a href="#"><span class="material-icons"> swipe_right_alt</span>&nbsp;<div>निविदा सूचना&hellip;&hellip; &ndash;  18/Jun/2024  </div ></a>
+                                        <a href="#"><span class="material-icons"> swipe_right_alt</span>&nbsp;<div>मथुरा-वृंदावन के सिविल कार&hellip;&hellip; &ndash;  11/Jun/2024  </div ></a>
+                                        <a href="#"><span class="material-icons"> swipe_right_alt</span>&nbsp;<div>पार्किंग की संशोधित / प्रस&hellip;&hellip; &ndash;  24/Feb/2024 </div ></a>
+                                        <a href="#"><span class="material-icons"> swipe_right_alt</span>&nbsp;<div>नगर निगम मथुरा-वृन्दावन  क&hellip;&hellip; &ndash;  30/Jan/2024   </div></a>
+                                        <a href="#"><span class="material-icons"> swipe_right_alt</span>&nbsp;<div>तत्काल सफाई हेतु क्यू.आर.&hellip;&hellip; &ndash;  04/Jan/2024 </div ></a>
+                                        <a href="#"><span class="material-icons"> swipe_right_alt</span>&nbsp;<div>C and T Tender&hellip;&hellip; &ndash;  04/Jan/2024  </div ></a>
+                                        <a href="#"><span class="material-icons"> swipe_right_alt</span>&nbsp;<div>अति अल्पकालीन ई-निविदा सूच&hellip;&hellip; &ndash;  08/Nov/2023   </div ></a>
+                                        <a href="#"><span class="material-icons"> swipe_right_alt</span>&nbsp;<div>दिनांक 11.08.2023 से 09.09&hellip;&hellip; &ndash;  22/Jul/2023  </div ></a>
+                                        <a href="#"><span class="material-icons"> swipe_right_alt</span>&nbsp;<div>एल0ई0डी0 स्ट्रिप तिरंगा ला&hellip;&hellip; &ndash;  01/div pr/2023  </div ></a>
+                                        <a href="#"><span class="material-icons"> swipe_right_alt</span>&nbsp;<div>वित्तीय वर्ष 2023-24 हेतु&hellip;&hellip; &ndash;  01/Mar/2023 </div ></a>
+                                        {% for data in data %}
+                                            <a href="{{data.news_pdf}}"><span class="material-icons"> swipe_right_alt</span> 
+                                                &nbsp;<div>{{data.news}} &hellip; &ndash; {{data.date}}</div >
+                                            </a>
+                                        {% endfor %}
+                                    </div>
+                                </marquee>
+                            </div>
+                            <div class="slider-main-public-image-1"> 
+                                <div class="head-public-1"><h2>&nbsp;E-Newsletter</h2></div>
+                                <marquee scrolldelay="150" direction="up" onmouseover="this.stop();" onmouseout="this.start();">
+                                    <div class="slider-sub-head-public-image-1">
+                                        <a href="#"><span class="material-icons"> swipe_right_alt</span>&nbsp;<div> E-News Letter Edition 30 M&hellip;&hellip; &ndash; 02/Jul/2021</div></a>
+                                        <a href="#"><span class="material-icons"> swipe_right_alt</span>&nbsp;<div> E-News Letter November 202&hellip;&hellip; &ndash; 30/Nov/2020</div ></a>
+                                        {% for data in news %}
+                                            <a href="{{data.news_pdf}}"><span class="material-icons"> swipe_right_alt</span>&nbsp;<div> {{data.news_data}}&hellip;&hellip; &ndash; {{data.date_data}}</div ></a>
+                                        {% endfor %}
+                                    </div>
+                                </marquee>
+                            </div>
+                        </div>
+                        {% for call in call %}
+                        <div class="nagar-nigam-dial-1">
+                            <img src="{{call.dail_pic}}">
+                        </div>
+                        {% endfor %}
+                        <div class="eesl-main">
+                            <div class="heading-eesl">
+                                <img src="../static/img/flex2.jpeg" alt="source">
+                            </div>
+                            <div class="text-eesl">
+                                <h2>Helpline Number: 18001803580</h2>
+                            </div>
+                        </div>
+                        <div class="important-head"><h2>Important Notices</h2></div>
+                        {% for note in note %}
+                            <div class="city-main">
+                                <img src="{{note.notice_pic}}">
+                            </div>
+                        {% endfor %}
+                        <div class="Mayor-msg">
+                            <div class="Mayor-head"><h2>Mayor Message</h2></div>
+                            <div class="sub-mayor-msg">
+                               {% for mayor in mayor %}
+                                <div class="sub-mayor-img"><img src="{{mayor.pic}}"></div>
+                                <p><b>{{mayor.name}}</b><br>
+                                Mayor, Mathura-Vrindavan</p>
+                                <span class="sub-mayor-msg-text">
+                                   <h3>{{mayor.message}}.</h3>
+                                </span>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="municipal-msg">
+                            <div class="municipal-head"><h2>Commissioner Message</h2></div>
+                            <div class="sub-municipal-msg">
+                                {% for none in able %}
+                                <div class="sub-municipal-img"><img src="{{none.profile}}">
+                                </div>
+                                <p><b>{{none.name}}</b><br>
+                                Municipal Commissioner</p>
+                                <span class="sub-municipal-img-text">
+                                    <h3>{{none.message}}&hellip;&hellip; <a href="#">Read More</a></h3>
+                                </span>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section>
+        <div class="container-1">
+            <div class="disclamer-main">
+                <p>Disclaimer : The information provided on this website is indicative only. The Visitors are requested to collect 
+                    authentic information from section concern of the Corporation. The Information provided on this website cannot 
+                    be produced for legal purpose.</p>
+            </div>
+            <div class="last-part-main">
+                <div class="last-sub-part-main">
+                    <div class="get-last">
+                        <div class="get-head"><h2>Get in Touch</h2></div>
+                        <div class="get-phone">
+                            <div class="get-phone-1">
+                                <span><span class="material-icons bro" >place</span> <b>Address :</b>Nagar Nigam Mathura-Vrindavan General Ganj Rd, 
+                                Bangali Ghat, Mathura, Uttar Pradesh 281001</span>
+                            </div>
+                        </div>
+                        <div class="get-phone"><span class="material-icons">phone</span><span>Phone: Phone: 0565-2503632</span></div>
+                        <div class="get-phone"><span class="material-icons">mail</span><span>Email: nagarayuktmathura@gmail.com</span></div>
+                        <div class="get-phone-2"><span class="material-icons">language</span><span>Website: www.nnmvonline.in</span></div>
+                    </div>
+                    <div class="get-last">
+                        <div class="get-head"><h2>About Nagar Nigam</h2></div>
+                        <div class="get-phone"><span class="material-icons">keyboard_double_arrow_right</span><span>Introduction</span></div>
+                        <div class="get-phone"><span class="material-icons">keyboard_double_arrow_right</span><span>Aims & Objectives</span></div>
+                        <div class="get-phone"><span class="material-icons">keyboard_double_arrow_right</span><span> Employees List</span></div>
+                        <div class="get-phone"><span class="material-icons">keyboard_double_arrow_right</span><span> Officers List</span></div>
+                        <div class="get-phone-2"><span class="material-icons">keyboard_double_arrow_right</span><span>  E-Newsletter</span></div>
+                    </div>
+                </div>
+                <div class="last-sub-part-main-1">
+                    <div class="get-last">
+                        <div class="get-head"><h2>Online Services</h2></div>
+                        <div class="get-phone"><span class="material-icons">keyboard_double_arrow_right</span><span> Online Complaints</span></div>
+                        <div class="get-phone"><span class="material-icons">keyboard_double_arrow_right</span><span> Status of Complaints</span></div>
+                        <div class="get-phone"><span class="material-icons">keyboard_double_arrow_right</span><span> Birth Certificate</span></div>
+                        <div class="get-phone"><span class="material-icons">keyboard_double_arrow_right</span><span> Death Certificate</span></div>
+                        <div class="get-phone-2"><span class="material-icons">keyboard_double_arrow_right</span><span> Important Link</span></div>
+                    </div>
+                    <div class="get-last">
+                        <div class="get-head"><h2>Useful Links</h2></div>
+                        <div class="get-phone"><span class="material-icons">keyboard_double_arrow_right</span><span> RTI Act</span></div>
+                        <div class="get-phone"><span class="material-icons">keyboard_double_arrow_right</span><span> Gallery</span></div>
+                        <div class="get-phone"><span class="material-icons">keyboard_double_arrow_right</span><span> Contact Us</span></div>
+                        <div class="get-phone"><span class="material-icons">keyboard_double_arrow_right</span><span> Sitemap</span></div>
+                        <div href="" class="get-phone-social">
+                            <span class="material-icons">keyboard_double_arrow_right</span><span> Disclaimer</span>
+                            <div class="get-phone-social-media">
+                                <div class="soical-facebook"><a href="#" class="fa fa-facebook"></a></div>
+                                <div class="social-twitter"><a href="#" class="fa fa-twitter"></a></div>
+                                <div class="social-instagram"><a href="#" class="fa fa-instagram"></a></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <footer>
+                <div class="copyright-text">
+                    <p>Copyright ©2020 | Nagar Nigam Mathura Vrindavan | Design & Developed By : Synergy Telematics Pvt. Ltd.</p>
+                </div>
+            </footer>
+        </div>
+        </section>
+    </main>
+</body>
+
+<script src="../static/js/Crousal.js"></script>
+<script src="../static/js/nav.js"></script>
+<script src="../static/js/swach.js"></script>
+</html>

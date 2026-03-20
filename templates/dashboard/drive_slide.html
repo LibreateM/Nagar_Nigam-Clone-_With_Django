@@ -1,0 +1,24 @@
+{% extends 'dashboard/base.html' %}
+
+
+
+{% block title %}
+
+
+Dashboard
+
+{% endblock title %}
+
+{% block body %}
+
+{%load static %}
+<h2>Slider_viwes</h2>
+
+<form method="POST" enctype="multipart/form-data" >
+    {% csrf_token %}
+    <div class="mb-3"><label class="form-label" for="customFileSm"> Pic </label><input class="form-control form-control-sm" id="customFileSm"  name="com_pic" type="file" /></div>
+    <div class="col-12"><button class="btn btn-primary" type="submit">Submit</button></div>
+</form>
+
+
+{% endblock body %}

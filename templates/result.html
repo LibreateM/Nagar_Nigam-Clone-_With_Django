@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz Result</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+  <div class="bg-white shadow-lg rounded-2xl p-8 w-full max-w-lg text-center">
+    
+    <!-- Heading -->
+    <h2 class="text-2xl font-bold text-gray-800 mb-4">📊 Quiz Result</h2>
+    
+    <!-- Score Box -->
+    <div class="mb-6">
+      <p class="text-xl font-semibold">
+        Your Score: 
+        <span class="text-green-600">{{ score }}</span> / 
+        <span class="text-gray-700">{{ total }}</span>
+      </p>
+      <p class="text-gray-500 mt-1">
+        Correct: <span class="text-green-600 font-medium">{{ score }}</span> | 
+        Wrong: <span class="text-red-600 font-medium">{{ wrong }}</span>
+      </p>
+    </div>
+
+    <!-- Chart -->
+    <div class="mb-6">
+      <canvas id="resultChart" width="400" height="300"></canvas>
+    </div>
+
+    <!-- Try Again Button -->
+    <a href="/" 
+       class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-6 rounded-lg shadow-md transition">
+       🔄 Try Again
+    </a>
+  </div>
+
+  <!-- Chart.js Script -->
+  <script>
+    var ctx = document.getElementById('resultChart').getContext('2d');
+
+    // ✅ Safe conversion from Django template to JS numbers
+    var correct = Number("{{ score|default:0 }}");
+    var wrong = Number("{{ wrong|default:0 }}");
+
+    var resultChart = new Chart(ctx, {
+        type: 'bar',  // ✅ Histogram (Bar chart)
+        data: {
+            labels: ['Correct', 'Wrong'],
+            datasets: [{
+                label: 'Answers',
+                data: [correct, wrong],
+                backgroundColor: ['#10B981', '#EF4444'], // green, red
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: { stepSize: 1 } // show integer steps
+                }
+            },
+            plugins: {
+                legend: { display: false },
+                title: { 
+                  display: true, 
+                  text: 'Quiz Performance (Histogram)',
+                  font: { size: 18, weight: 'bold' }
+                }
+            }
+        }
+    });
+  </script>
+
+</body>
+</html>

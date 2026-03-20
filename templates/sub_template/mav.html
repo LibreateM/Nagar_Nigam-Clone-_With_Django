@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<style>
+body{
+    margin: 0;
+    padding: 0;
+    font-weight: 400;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    background-color: whitesmoke;
+}
+h1, h2, h3, h4, nav a {
+    font-weight: 600; /* Or 700 for stronger emphasis */
+}
+
+.top-bar{
+  position: static;
+  top: 0px;
+  left: 0px;
+  right: 0px;
+}
+.three-line{
+  display: none;
+}
+.sub-top-bar{
+  background-color: #f3b84abf;
+  display: flex;
+  flex-wrap: wrap;
+  border-bottom: 2px solid grey ;
+  border-right: 2px solid grey;
+  border-left: 2px solid grey;
+}
+.section{
+  padding: 10px;
+  border-right: 2px solid grey;
+}
+
+.theme-colors{
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  /* margin-right: 15px; */
+  margin-top: 10px;
+}
+.theme{
+  cursor: pointer;
+  width: 30px;
+  height: 30px;
+  /* border: none; */
+  border: 2px solid whitesmoke;
+}
+.blue{
+  background: blue;
+}
+.green{
+  background: green;
+}
+.yellow{
+  background: yellow;
+}
+.white{
+  background: white;
+}
+.dark{
+  background: black;
+}
+.skip-link{
+  margin-left: 5px;
+  margin-right: 5px;
+  margin-top: 15px;
+  display: inline-flex;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: black;
+}
+.font-buttons{
+  /* margin: 0px 20px 0px 10px; */
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.font-buttons button{
+  padding: 8px;
+  border: none;
+  background-color: black;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+.search-bar{
+  margin-left: 10px;
+  margin-right: 20px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 500px;
+}
+.search-bar input{
+  width: 80%;
+  padding: 10px;
+  border:1px solid gray;
+  outline: none;
+  border-radius: 2px 0px 0px 2px;
+}
+.search-bar button{
+  padding: 10px;
+  width: 20%;
+  border-radius: 0px 2px 2px 0px;
+  border: none;
+  border:1px solid gray;
+  background-color: #eeff06;
+}
+.visitor-count,.admin-login{
+  padding: 20px;
+}
+
+
+.homenav-top{
+  background-image: url(../img/bg6.jpg);
+  background-size: cover;
+  opacity: 0.1;
+  height: 175px;
+  position: static;
+  top: 75px;
+  border: 2px solid gray;
+}
+.homenav-1{
+  color: black;
+  width: 100%;
+  position: absolute;
+  top: 80px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.visitor-count button{
+  margin-top: 5px;
+  border-radius: 5px;
+  text-align: center;
+  background-color: #c62ec6;
+}
+
+.admin-login button{
+  padding: 8px;
+  background-color: black;
+  color:white;
+  font-weight: 600;
+  border-radius: 5px;
+}
+
+/* startdiv */
+.homenav-1{
+  display: flex;
+  flex-wrap: wrap;
+}
+.homenav-1-main-image{
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+}
+.homenav-1-img{
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap-reverse; 
+}
+.homenav-1-psg{
+  border-left: 2px solid gray;
+  padding-left: 10px;
+  flex: 1 0 auto;
+  font-size: 20px;
+}
+.homenav-1-main-image1{
+  flex: 0;
+}
+.homenav-1-contact{
+  display: revert;
+}
+.homenav-1-main-image2{
+  display: flex;
+  flex: 1;
+}
+.homenav-1-img-1{
+  display: flex;
+  flex-direction: column;
+  align-items: center ;
+  justify-content: center;
+  flex: 1;
+}
+.homenav-1-img-1 span{
+  display: flex;
+  justify-content: space-between;
+}
+.homenav-1-img-1 a{
+  padding-right: 10px;
+  text-decoration: none;
+  font-size: 15px;
+}
+.homenav-1-img-2{
+  flex: 1;
+}
+/* navtopbar */
+.top-bar{
+  position: static;
+  top: 0px;
+  left: 0px;
+  right: 0px;
+}
+.three-line{
+  display: none;
+}
+.sub-top-bar{
+  background-color: #f3b84abf;
+  display: flex;
+  flex-wrap: wrap;
+  border-bottom: 2px solid grey ;
+  border-right: 2px solid grey;
+  border-left: 2px solid grey;
+}
+.section{
+  padding: 10px;
+
+  border-right: 2px solid grey;
+}
+
+.theme-colors{
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  /* margin-right: 15px; */
+  margin-top: 10px;
+}
+.theme{
+  cursor: pointer;
+  width: 30px;
+  height: 30px;
+  /* border: none; */
+  border: 2px solid whitesmoke;
+}
+.blue{
+  background: blue;
+}
+.green{
+  background: green;
+}
+.yellow{
+  background: yellow;
+}
+.white{
+  background: white;
+}
+.dark{
+  background: black;
+}
+.skip-link{
+  margin-left: 5px;
+  margin-right: 5px;
+  margin-top: 15px;
+  display: inline-flex;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: black;
+}
+.font-buttons{
+  /* margin: 0px 20px 0px 10px; */
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.font-buttons button{
+  padding: 8px;
+  border: none;
+  background-color: black;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+.search-bar{
+  margin-left: 10px;
+  margin-right: 20px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 500px;
+}
+.search-bar input{
+  width: 80%;
+  padding: 10px;
+  border:1px solid gray;
+  outline: none;
+  border-radius: 2px 0px 0px 2px;
+}
+.search-bar button{
+  padding: 10px;
+  width: 20%;
+  border-radius: 0px 2px 2px 0px;
+  border: none;
+  border:1px solid gray;
+  background-color: #eeff06;
+}
+.visitor-count,.admin-login{
+  padding: 20px;
+}
+
+
+.homenav-top{
+  background-image: url(../../static//img/bg6.jpg);
+  background-size: cover;
+  opacity: 0.1;
+  height: 180px;
+  position: static;
+  top: 90px;
+  border: 2px solid gray;
+}
+.homenav-1{
+  color: black;
+  width: 100%;
+  position: absolute;
+  top: 80px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.visitor-count button{
+  margin-top: 5px;
+  border-radius: 5px;
+  text-align: center;
+  background-color: #c62ec6;
+}
+
+.admin-login button{
+  padding: 8px;
+  background-color: black;
+  color:white;
+  font-weight: 600;
+  border-radius: 5px;
+}
+</style>
+</head>
+<body id="main_content">
+<nav>
+    <div class="top-bar">
+        <div class="sub-top-bar">
+            <div class="section skip-link-main">
+                <a href="#heading-1" class="skip-link">Skip to Main Content</a>
+            </div>
+             <div class="section three-line">
+                <div class="three-line-btn">
+                    <span class="material-icons">menu</span>
+                </div>
+            </div> 
+             <div class="section font-buttons">
+                <button id="decrease">A-</button>
+                <button id="reset">A  </button>
+                <button id="increase">A+</button>
+            </div>
+
+            <div class="section theme-main">
+                <div class="theme-colors">
+                    <div class="theme-head">Select Theme:</div>
+                    <div class="theme blue" id="blue"></div>
+                    <div class="theme green" id="green"></div>
+                    <div class="theme yellow" id="yellow"></div>
+                    <div class="theme dark" id="black"></div>
+                    <div class="theme white" id="white"></div>
+                </div>
+            </div>
+
+            <div class="search-bar">
+                <input type="search" placeholder="search here something....">
+                <button>Search</button>
+            </div>
+
+            <div class="  visitor-count">
+                <button>Visitors:7713950</button>    
+            </div>
+
+            <div class=" admin-login">
+                <button>Admin Login</button>
+            </div>
+        </div>
+    </div>
+    <div class="homenav-main">
+        <div class="homenav-top"></div>
+        <div class="homenav-1">
+            <div class="homenav-1-main-image">
+                <div class="homenav-1-img"><img src="../../static/img/homelogo.png" height="140px" width="180px"></div>
+                <div class="homenav-1-psg"><h1>Government of Uttar Pradesh <br>नगर निगम मथुरा वृन्दावन</h1></div>
+            </div>
+            <div class="homenav-1-main-image1">
+                <div class="homenav-1-contact"><img src="../../static/img/homenumber.jpg" alt="" height="140px" width="160px" ></div>
+            </div>
+            <div class="homenav-1-main-image2">
+                <div class="homenav-1-img-1"><img src="../../static/img/home.png" height="140px" width="140px"><span class="user-activity"><a href="" class="navigation-error">LOGIN</a><a href="">|</a><a href="registraion.html">REGISTER</a></span></div>
+                <div class="homenav-1-img-2"><img src="../../static/img/homeup.png" alt="" height="140px" width="140px"></div>
+            </div>
+        </div>
+    </div>
+</nav>
+</body>
+<script src="../../static/js/nav.js"></script>
+</html>

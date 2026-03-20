@@ -1,0 +1,29 @@
+{% extends 'dashboard/base.html' %}
+
+
+{% block title %}
+
+Dashboard
+
+{% endblock title %}
+
+
+
+
+
+{% block body %}
+
+{% load static %}
+
+<h2>Mayor Details</h2>
+
+<form method="POST" enctype="multipart/form-data" >
+    {% csrf_token %}
+    <div class="col-md-4"><label class="form-label" for="validationCustom01">Enter Name</label><input class="form-control" id="validationCustom01" type="text" placeholder="Enter Name" name="name" required="" />
+    <div class="mb-3"><label class="form-label" for="customFileSm">Mayor pic </label><input class="form-control form-control-sm" id="customFileSm"  name="pic" type="file" /></div>
+    <div class="mb-3"><label class="form-label" for="exampleFormControlInput1">Enter message &lpar; Word Limit - 200 &rpar;</label><input class="form-control" name="message" id="exampleFormControlInput1" type="text" placeholder="Enter the message" /></div>
+    <div class="col-12"><button class="btn btn-primary" type="submit">Submit</button></div>
+</form>
+
+
+{% endblock body %}

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pop Document</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <style>
+        body{
+            font-size: 16px;
+        }
+        .navigation h2{
+            font-weight: 500;
+        }
+        .navigation{
+            position: absolute;
+            top: 0;
+            right: 30%;
+            opacity: 1;
+            background-color: white;
+            transform: none
+        }
+        .navigation{
+            max-width: 800px;
+            border: 2px solid black;
+            background-image: url(../statics/img/bgi.png);                
+            background-repeat: no-repeat;
+            background-size: contain;
+            background-position: center;
+        }
+        .main_bar{
+            background: linear-gradient(180deg, #f7971e, #ffd200);
+            display: flex;
+            color: white;
+            font-weight: 500;
+        }
+        .main_bar_content{
+            margin-left: 5px;
+            flex: 1;
+        }
+        .cross span{
+            margin: 15px;
+            display: flex;
+            justify-content: right;
+            cursor: pointer;
+        }
+        .first{
+            margin-top: 15px;
+        }
+        .sub_main_bar{
+            border: 1px solid gray;
+            padding: 10px;
+            margin-left: 15px;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+        }
+        .sub_main_bar span{
+            margin: 5px;
+        }
+        .main_complain{
+            border-top: 1px solid gray;
+            display: flex;
+            justify-content: center ;
+            margin: 20px;
+            
+        }
+        .main_complain h2{
+            margin-top: 30px;
+            font-size: 20px;
+        }
+        .cross_button{
+            border-top: 1px solid gray;
+            display: flex;
+            justify-content: right;
+            padding: 10px 20px 10px 10px;
+        }
+        .cross_button button{
+            outline: none;
+            padding: 5px 10px 5px 10px;
+            background-color: brown;
+            border: none;
+            color: white;
+            margin: 10px;
+            cursor: pointer;
+        }
+        .navigation a {
+            text-decoration: none;
+            color: blue;
+        }
+        .blank_navigationbar{
+            position: fixed;
+            top: 0;
+            left: 0;
+            opacity: 0.4;
+            background-color: #b9b6b6;
+            height: 100vh;
+            width: 100vw;
+            animation: move 3s ease-in-out forwards;
+        }
+        @keyframes move{
+            0%{
+                opacity: 0;
+            }
+            50%{
+                opacity: 0.2;
+            }
+            100%{
+                opacity: 0.5;
+            }
+        }
+        .upper_div{
+            position: fixed;
+            top: 0;
+            height: 100vh;
+            width: 100vw;
+            transform: translatey(-50%, -100%);
+            animation: moveDown 3s ease-in-out forwards;
+        }
+        @keyframes moveDown {
+            0% {
+                transform: translateY(-50%);
+            }
+            100% {
+                transform: translateY(-50%, 50%);
+            }
+        }
+
+    </style>
+</head>
+<!-- <body onload="load()"> -->
+<body>
+    <div class="blank_navigationbar" id="loader_blank"></div>
+    <div class="upper_div">
+        <div class="navigation" id="navigation">
+            <div class="main_bar">
+                <span class="main_bar_content" ><h2>महत्वपूर्ण जानकारी</h2></span>
+                <span class="cross"><span class="material-icons" id="close">clear</span></span>
+            </div>
+            <div class="sub_main_bar first">
+                <span><span class="material-icons">check_circle_outline</span></span>
+                <span> सफाई संबंधित एवं मृत जानवर से संबंधित शिकायत हेतु जोनल स्वास्थ अधिकारी एवं सफाई निरक्षक से सम्पर्क करें ।</span>
+            </div>
+            <div class="sub_main_bar">
+                <span><span class="material-icons">check_circle_outline</span></span>
+                <span>  नगर निगम से संबंधित शिकायत एवं सुझाव हेतु निम्नलिखित दिए गए नंबर पर संपर्क करें।</span>
+            </div>
+            <div class="main_complain"><h2>For Complaints:<a href="">1533</a>, &nbsp;  <a href="">1800-309-4747</a> Control Room : <a href="">0565-2503632</a></h2></div>
+            <div class="cross_button"><button type="submit" id="button_close">Close</button></div>
+        </div>
+    </div>
+    <h2>heloo gyufyhujqj</h2>
+    <h1>fufyduhd</h1>
+    <script>
+          var pop_up= document.getElementById('navigation');
+          var loop = document.getElementById('loader_blank');
+      function load(){
+        pop_up.style.display= 'block';
+      };
+      document.getElementById('close').addEventListener('click', function(){
+            pop_up.style.display='none';
+            loop.style.display= 'none';
+      });
+      document.getElementById('button_close').addEventListener('click', function(){
+            pop_up.style.display='none';
+            loop.style.display= 'none';
+      });
+    </script>
+</body>
+</html>

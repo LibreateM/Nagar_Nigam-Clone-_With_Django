@@ -1,0 +1,138 @@
+.top-bar{
+  position: static;
+  top: 0px;
+  left: 0px;
+  right: 0px;
+}
+.three-line{
+  display: none;
+}
+.sub-top-bar{
+  background-color: #f3b84abf;
+  display: flex;
+  flex-wrap: wrap;
+  border-bottom: 2px solid grey ;
+  border-right: 2px solid grey;
+  border-left: 2px solid grey;
+}
+.section{
+  padding: 10px;
+
+  border-right: 2px solid grey;
+}
+
+.theme-colors{
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  /* margin-right: 15px; */
+  margin-top: 10px;
+}
+.theme{
+  cursor: pointer;
+  width: 30px;
+  height: 30px;
+  /* border: none; */
+  border: 2px solid whitesmoke;
+}
+.blue{
+  background: blue;
+}
+.green{
+  background: green;
+}
+.yellow{
+  background: yellow;
+}
+.white{
+  background: white;
+}
+.dark{
+  background: black;
+}
+.skip-link{
+  margin-left: 5px;
+  margin-right: 5px;
+  margin-top: 15px;
+  display: inline-flex;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: black;
+}
+.font-buttons{
+  /* margin: 0px 20px 0px 10px; */
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.font-buttons button{
+  padding: 8px;
+  border: none;
+  background-color: black;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+.search-bar{
+  margin-left: 10px;
+  margin-right: 20px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 500px;
+}
+.search-bar input{
+  width: 80%;
+  padding: 10px;
+  border:1px solid gray;
+  outline: none;
+  border-radius: 2px 0px 0px 2px;
+}
+.search-bar button{
+  padding: 10px;
+  width: 20%;
+  border-radius: 0px 2px 2px 0px;
+  border: none;
+  border:1px solid gray;
+  background-color: #eeff06;
+}
+.visitor-count,.admin-login{
+  padding: 20px;
+}
+
+
+.homenav-top{
+  background-image: url(../img/bg6.jpg);
+  background-size: cover;
+  opacity: 0.1;
+  height: 175px;
+  position: static;
+  top: 75px;
+  border: 2px solid gray;
+}
+.homenav-1{
+  color: black;
+  width: 100%;
+  position: absolute;
+  top: 90px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.visitor-count button{
+  margin-top: 5px;
+  border-radius: 5px;
+  text-align: center;
+  background-color: #c62ec6;
+}
+
+.admin-login button{
+  padding: 8px;
+  background-color: black;
+  color:white;
+  font-weight: 600;
+  border-radius: 5px;
+}

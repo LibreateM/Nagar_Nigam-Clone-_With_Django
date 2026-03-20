@@ -1,0 +1,65 @@
+{% extends 'dashboard/base.html' %}
+
+
+
+{% block title %}
+
+
+Dashboard
+
+{% endblock title %}
+
+{% block body %}
+
+{%load static %}
+<div class="row g-3 align-items-center">
+  <label class="form-label" for="customFile">ADD EVENTS</label>
+  <button class="btn btn-primary" id="show_value" type="submit">Add Event</button>
+
+  <form method="POST" enctype="multipart/form-data" style="display: none;" id="form_div">
+      {% csrf_token %}
+      <div class="mb-3"><label class="form-label" for="exampleFormControlInput1">Event Name</label><input class="form-control mean" id="exampleFormControlInput1" name="sec_name" type="text" /></div>
+      <div class="mb-3"><label class="form-label" for="customFileSm">Event Picture </label><input class="form-control form-control-sm" id="customFileSm"  name="sec_pic" type="file" /></div>
+      <div class="col-12"><button class="btn btn-primary" type="submit">Submit</button></div>
+  </form>
+
+
+  <!-- insert image -->
+   
+  <form method="POST">
+  {% csrf_token %}
+  <select class="form-select" aria-label="Default select example" id="select" name="select">
+    <option selected="" disabled>Open this select menu</option>
+    <option value="Event Gallery">Event Gallery</option>
+    <option value="Inspections Gallery">Inspections Gallery</option>
+    <option value="Famous Temples">Famous Temples</option>
+    <option value="Top Places">Top Places</option>
+    <option value="Universities / Colleges">Universities / Colleges</option>
+    <option value="Amrut">Amrut</option>
+    <option value="Swachh Bharat">Swachh Bharat</option>
+         {% for data in data %} 
+         <option value="{{data.section}}">{{data.section}}</option>
+         {% endfor %}
+  </select>
+  <br><br>
+  <div id="div" style="display:none">
+    <h1>Select The Image</h1>
+    <div class="mb-3">
+      <label class="form-label" for="singlePic">Single Pic</label>
+      <input class="form-control form-control-sm" name="pic" id="singlePic" type="file" />
+    </div>
+   {%comment%} <div class="mb-3">
+      <label class="form-label" for="multiplePic">Multiple Pic</label>
+      <input class="form-control form-control-sm" name="multiple" id="multiplePic" type="file" multiple />{%endcomment%}
+    </div>
+    <button type="submit">Submit</button>
+  </div>
+</form>
+
+  <form method="POST" id="section">
+    <div class="mb-3"><label class="form-label" for="customFile">Single Upload Image</label><input class="form-control" id="customFile" type="file" /></div>
+    <div class="mb-3"><label class="form-label" for="formFileMultiple">Multiple Upload Image</label><input class="form-control" id="formFileMultiple" type="file" multiple="multiple" /></div>
+  </form>
+
+<script src="../../static/js/gallery.js"></script>
+{% endblock body %}

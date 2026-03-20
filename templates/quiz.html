@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h2>MCQ Test</h2>
+    <form method="post">
+        {% csrf_token %}
+        {% for q in questions %}
+        <div>
+            <p><b>{{ forloop.counter }}. {{ q.question_text }}</b></p>
+            <label><input type="radio" name="{{ q.id }}" value="{{ q.option1 }}"> {{ q.option1 }}</label><br>
+            <label><input type="radio" name="{{ q.id }}" value="{{ q.option2 }}"> {{ q.option2 }}</label><br>
+            <label><input type="radio" name="{{ q.id }}" value="{{ q.option3 }}"> {{ q.option3 }}</label><br>
+            <label><input type="radio" name="{{ q.id }}" value="{{ q.option4 }}"> {{ q.option4 }}</label><br>
+        </div>
+        {% endfor %}
+        <button type="submit">Submit</button>
+    </form>
+
+</body>
+
+</html>

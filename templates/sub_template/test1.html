@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title></title>
+    <style>
+        .contact_details_1 form{
+            border: 2px solid gray;
+            padding: 10px;
+            border-radius: 0px 0px 5px 5px;
+        }
+        .contact_body_title input, textarea{
+            width: 100%;
+            margin-top: 5px;
+            color: #495057;
+        }
+        .usser{
+            display: flex;
+            gap: 40px;
+        }
+        .contact_user{
+            flex: 1;
+        }
+        .contact_detail_head{
+            background-color: #fff0db !important;
+            padding: 5px;
+            border: 2px solid gray;
+            border-bottom: none;
+            border-radius: 5px 5px 0px 0px;      
+        }
+        .contact_detail_head h3{
+            margin: 5px;
+            color: #d14f01!important;
+        }
+        .btn_sumbit{
+            padding: 10px;
+            outline: none;
+            border: none;
+            color: #fff;
+            background-color: #d14f01;
+            border-color: #d14f01;
+            border-radius: 2px;
+        }
+        .btn_sumbit:hover{
+            color: black;
+        }
+        .btn_reset{
+            border-radius: 2px;
+            padding: 10px;
+            outline: none;
+            border: none;
+            color: #fff;
+            border-color: #343a40;
+            background-color: #343a40;
+        }
+    </style>
+</head>
+<body>
+    <div class="contact_details_1">
+        <div class="contact_detail_head">
+            <h3>Interested in discussing?</h3>
+        </div>
+        <form action="/submit" method="post">
+            <div class="contact_body_title">
+                <label for="name">Name</label><br>
+                <input type="text" id="name" name="name" placeholder="Enter Name" required>
+            </div>
+            <div class="contact_body_title">
+                <label for="email">Email</label><br>
+                <input type="email" id="email" name="email" placeholder="Enter Email" required>
+            </div>
+            <div class="contact_body_title usser">
+                <div class="contact_user">
+                    <label for="subject">Subject</label><br>
+                    <input type="text" id="subject" name="subject" placeholder="Enter Subject" required>
+                </div>
+                <div class="contact_user">
+                    <label for="number">Number</label><br>
+                    <input type="text" id="number" name="number" placeholder="Enter Number" required>
+                </div>
+            </div>
+            <div class="contact_body_title">
+                <label for="message">Message</label><br>
+                <textarea id="message" name="message" rows="5" cols="30" placeholder="Enter Message" required></textarea><br>
+            </div>
+            <div class="contact_body_title">
+                <button type="submit" class="btn_sumbit">Send your message</button>
+                <button type="reset" class="btn_reset">Reset</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

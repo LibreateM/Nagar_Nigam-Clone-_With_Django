@@ -1,0 +1,24 @@
+{% extends 'dashboard/base.html' %}
+
+
+
+{% block title %}
+
+
+Dashboard
+
+{% endblock title %}
+
+{% block body %}
+
+{%load static %}
+<h2>Public News</h2>
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="mb-3"><label class="form-label" for="exampleFormControlInput1">Enter News &lpar; Word Limit - 100 &rpar;</label><input class="form-control" id="exampleFormControlInput1" name="news" type="text" placeholder="Enter the message" /></div>
+    <div class="mb-3"><label class="form-label" for="basic-form-dob">Date of Newsletter</label><input class="form-control" id="basic-form-dob" name="date" type="date" /></div>
+    <div class="mb-3"><label class="form-label" for="customFile">Newsletter PDF</label><input class="form-control" name="document" id="customFile" type="file" /></div>
+    <div class="col-12"><button class="btn btn-primary" type="submit">Submit</button></div>
+</form>
+
+{% endblock body %}

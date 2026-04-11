@@ -106,7 +106,7 @@ AUTH_PASSWORD_VALIDATORS = [
 
 LANGUAGE_CODE = 'en-us'
 
-TIME_ZONE = 'Asia/kolkata' #added line 16/07/2025
+TIME_ZONE = 'UTC' #added line 16/07/2025
 
 USE_I18N = True
 
